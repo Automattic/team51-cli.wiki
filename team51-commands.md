@@ -664,7 +664,7 @@ If an extension isn't specified, it will be added automatically based on the for
 * Accept value: yes
 * Is value required: yes
 * Is multiple: no
-* Default: `'/Users/taco/code/team51-cli/team51-commands'`
+* Default: `'/Users/taco/code/team51-cli.wiki/team51-commands'`
 
 #### `--contractor|-c`
 
