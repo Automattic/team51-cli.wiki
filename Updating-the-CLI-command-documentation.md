@@ -4,4 +4,4 @@ The `dump-commands` command will dump out a Markdown version of all commands, wi
 - Run this command to update the `team51-commands.md` file: `team51 dump-commands --save`
 - Commit and push the update.
 
-More details on updating the Wiki locally are here: https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages#adding-or-editing-wiki-pages-locally
+For more details on how updating the Wiki locally works, [check this Github documentation](https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages#adding-or-editing-wiki-pages-locally).
