@@ -1524,7 +1524,7 @@ Pulls the 3 most recent fatal errors from the site's PHP error log.
 
 * `php-errors [--raw] [--table] [--limit LIMIT] [-c|--contractor] [--] <site-domain>`
 
-Ex: team51 php-errors asia.si.edu
+Ex: team51 php-errors asia.si.edu --raw
 
 ### Arguments
 
