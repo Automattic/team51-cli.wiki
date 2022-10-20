@@ -20,7 +20,9 @@ Console Tool
 * [`pressable-call-api`](#pressable-call-api)
 * [`pressable-generate-token`](#pressable-generate-token)
 * [`pressable-grant-access`](#pressable-grant-access)
+* [`pressable-sftp-user`](#pressable-sftp-user)
 * [`remove-user`](#remove-user)
+* [`site-list`](#site-list)
 * [`triage`](#triage)
 * [`update-repository-secret`](#update-repository-secret)
 
@@ -2068,6 +2070,110 @@ Do not ask any interactive question
 * Is multiple: no
 * Default: `false`
 
+`pressable-sftp-user`
+---------------------
+
+Retrieves SFTP Username for a Pressable site.
+
+### Usage
+
+* `pressable-sftp-user [--email [EMAIL]] [-c|--contractor] [--] <site-id>`
+
+In the future, this command will also be able to connect you directly via SSH or SFTP.
+
+### Arguments
+
+#### `site-id`
+
+Site ID to check.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--email`
+
+The email address to check. Defaults to site owner (usually concierge@wordpress.com
+
+* Accept value: yes
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--contractor|-c`
+
+Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display this help message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--ansi`
+
+Force ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-ansi`
+
+Disable ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
 `remove-user`
 -------------
 
@@ -2098,6 +2204,120 @@ List the sites where this email is found.
 * Is value required: no
 * Is multiple: no
 * Default: `false`
+
+#### `--contractor|-c`
+
+Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display this help message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--ansi`
+
+Force ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-ansi`
+
+Disable ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+`site-list`
+-----------
+
+Shows list of public facing sites managed by Team 51.
+
+### Usage
+
+* `site-list [--exclude [EXCLUDE]] [-c|--contractor] [--] [<export>]`
+
+Use this command to show a list of sites and summary counts managed by Team 51.
+
+### Arguments
+
+#### `export`
+
+Optional.
+Exports the results to a csv or json file saved in the team51-cli folder as sites.csv or sites.json.
+Example usage:
+site-list csv-export
+site-list json-export
+
+
+* Is required: no
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--exclude`
+
+Optional.
+Exclude columns from the export option. Possible values: Site Name, Domain, Site ID, and Host. Letter case is not important.
+Example usage:
+site-list csv-export --exclude='Site name, Host'
+site-list json-export --exclude='site id,host'
+
+
+* Accept value: yes
+* Is value required: no
+* Is multiple: no
+* Default: `NULL`
 
 #### `--contractor|-c`
 
