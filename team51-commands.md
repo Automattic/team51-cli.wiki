@@ -17,14 +17,23 @@ Console Tool
 * [`list`](#list)
 * [`php-errors`](#php-errors)
 * [`plugin-list`](#plugin-list)
+* [`plugin-search`](#plugin-search)
 * [`pressable-call-api`](#pressable-call-api)
-* [`pressable-generate-token`](#pressable-generate-token)
 * [`pressable-grant-access`](#pressable-grant-access)
-* [`pressable-sftp-user`](#pressable-sftp-user)
 * [`remove-user`](#remove-user)
 * [`site-list`](#site-list)
 * [`triage`](#triage)
 * [`update-repository-secret`](#update-repository-secret)
+
+**pressable:**
+
+* [`pressable:add-site-domain`](#pressableadd-site-domain)
+* [`pressable:generate-oauth-token`](#pressablegenerate-oauth-token)
+* [`pressable:open-site-shell`](#pressableopen-site-shell)
+* [`pressable:rotate-site-passwords`](#pressablerotate-site-passwords)
+* [`pressable:rotate-site-sftp-user-password`](#pressablerotate-site-sftp-user-password)
+* [`pressable:rotate-site-wp-user-password`](#pressablerotate-site-wp-user-password)
+* [`pressable:run-site-wp-cli-command`](#pressablerun-site-wp-cli-command)
 
 `add-branch-protection-rules`
 -----------------------------
@@ -33,7 +42,7 @@ Adds predefined branch protection rules to a given GitHub repository.
 
 ### Usage
 
-* `add-branch-protection-rules [-c|--contractor] [--] <repo-slug>`
+* `add-branch-protection-rules [-c|--contractor] [--dev] [--] <repo-slug>`
 
 Allows adding branch protection rules to a GitHub repository..
 
@@ -52,6 +61,15 @@ Repository name in slug form (e.g. client-name)?
 #### `--contractor|-c`
 
 Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
 
 * Accept value: no
 * Is value required: no
@@ -128,7 +146,7 @@ Creates a new development site (on Pressable).
 
 ### Usage
 
-* `create-development-site [--site-id SITE-ID] [--temporary-clone] [--label LABEL] [--branch BRANCH] [-c|--contractor]`
+* `create-development-site [--site-id SITE-ID] [--temporary-clone] [--label LABEL] [--skip-safety-net] [--branch BRANCH] [-c|--contractor] [--dev]`
 
 This command allows you to create a new development site.
 
@@ -161,6 +179,15 @@ Used to name the Pressable instance. If not specified, time() will be used.
 * Is multiple: no
 * Default: `NULL`
 
+#### `--skip-safety-net`
+
+Skips adding the Safety Net plugin to the development clone.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
 #### `--branch`
 
 The GitHub branch you would like to the development site to use. Defaults to 'develop'.
@@ -173,6 +200,15 @@ The GitHub branch you would like to the development site to use. Defaults to 'de
 #### `--contractor|-c`
 
 Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
 
 * Accept value: no
 * Is value required: no
@@ -249,7 +285,7 @@ Creates a new production site (on Pressable).
 
 ### Usage
 
-* `create-production-site [--site-name SITE-NAME] [--connect-to-repo CONNECT-TO-REPO] [--zone-id ZONE-ID] [--template-id [TEMPLATE-ID]] [-c|--contractor]`
+* `create-production-site [--site-name SITE-NAME] [--connect-to-repo CONNECT-TO-REPO] [--zone-id ZONE-ID] [--template-id [TEMPLATE-ID]] [-c|--contractor] [--dev]`
 
 This command allows you to create a new production site.
 
@@ -295,6 +331,15 @@ The template that will be used while creating the project on DeployHQ. By defaul
 #### `--contractor|-c`
 
 Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
 
 * Accept value: no
 * Is value required: no
@@ -371,7 +416,7 @@ Creates a new GitHub repository on github.com in the organization specified with
 
 ### Usage
 
-* `create-repository [--issue-repo-only] [--repo-slug REPO-SLUG] [--production-url PRODUCTION-URL] [--development-url DEVELOPMENT-URL] [--repo-description REPO-DESCRIPTION] [--custom-theme-slug CUSTOM-THEME-SLUG] [--custom-plugin-slug CUSTOM-PLUGIN-SLUG] [--create-production-site] [-c|--contractor]`
+* `create-repository [--issue-repo-only] [--repo-slug REPO-SLUG] [--production-url PRODUCTION-URL] [--development-url DEVELOPMENT-URL] [--repo-description REPO-DESCRIPTION] [--custom-theme-slug CUSTOM-THEME-SLUG] [--custom-plugin-slug CUSTOM-PLUGIN-SLUG] [--create-production-site] [-c|--contractor] [--dev]`
 
 This command allows you to create a new Github repository.
 
@@ -458,6 +503,15 @@ Use the contractor config file.
 * Is multiple: no
 * Default: `false`
 
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
 #### `--help|-h`
 
 Display this help message
@@ -528,7 +582,7 @@ Delete branch protection rules for a given GitHub repository.
 
 ### Usage
 
-* `delete-branch-protection-rules [-c|--contractor] [--] <repo-slug>`
+* `delete-branch-protection-rules [-c|--contractor] [--dev] [--] <repo-slug>`
 
 Allows deleting branch protection rules for a GitHub repository..
 
@@ -547,6 +601,15 @@ Repository name in slug form (e.g. client-name)?
 #### `--contractor|-c`
 
 Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
 
 * Accept value: no
 * Is value required: no
@@ -623,7 +686,7 @@ Dumps information about all commands
 
 ### Usage
 
-* `dump-commands [-f|--format FORMAT] [--save] [-d|--destination DESTINATION] [-c|--contractor]`
+* `dump-commands [-f|--format FORMAT] [--save] [-d|--destination DESTINATION] [-c|--contractor] [--dev]`
 
 This command allows you to dump a list of all commands with their description and help.
 For more details on using this to update the CLI documentation, check here: https://github.com/Automattic/team51-cli/wiki
@@ -666,11 +729,20 @@ If an extension isn't specified, it will be added automatically based on the for
 * Accept value: yes
 * Is value required: yes
 * Is multiple: no
-* Default: `'/Users/taco/code/team51-cli.wiki/team51-commands'`
+* Default: `'/Users/nickp/Downloads/cli-commands/team51-cli.wiki/team51-commands'`
 
 #### `--contractor|-c`
 
 Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
 
 * Accept value: no
 * Is value required: no
@@ -747,7 +819,7 @@ Creates an export request in Front for all messages or messages within a specifi
 
 ### Usage
 
-* `front-create-export [--start-date [START-DATE]] [--end-date [END-DATE]] [-c|--contractor]`
+* `front-create-export [--start-date [START-DATE]] [--end-date [END-DATE]] [-c|--contractor] [--dev]`
 
 This command creates an export request in Front. Exports take some time to process, use the `team51 front-list-exports` command to see all available exports and their statuses.
 
@@ -774,6 +846,15 @@ The End Date in YYYY-MM-DD format
 #### `--contractor|-c`
 
 Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
 
 * Accept value: no
 * Is value required: no
@@ -850,7 +931,7 @@ Get the status and download link of a Front export.
 
 ### Usage
 
-* `front-get-export [--export-id EXPORT-ID] [-c|--contractor]`
+* `front-get-export [--export-id EXPORT-ID] [-c|--contractor] [--dev]`
 
 Use this command to get an export from Front. Use Command + Click on the filename to download the export.
 
@@ -868,6 +949,15 @@ The export id.
 #### `--contractor|-c`
 
 Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
 
 * Accept value: no
 * Is value required: no
@@ -944,7 +1034,7 @@ Display help for a command
 
 ### Usage
 
-* `help [--format FORMAT] [--raw] [-c|--contractor] [--] [<command_name>]`
+* `help [--format FORMAT] [--raw] [-c|--contractor] [--dev] [--] [<command_name>]`
 
 The help command displays help for a given command:
 
@@ -989,6 +1079,15 @@ To output raw command help
 #### `--contractor|-c`
 
 Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
 
 * Accept value: no
 * Is value required: no
@@ -1065,7 +1164,7 @@ Activates Jetpack SSO module and enables two-factor authentication.
 
 ### Usage
 
-* `jetpack-enable-sso [-c|--contractor] [--] <site-domain>`
+* `jetpack-enable-sso [-c|--contractor] [--dev] [--] <site-domain>`
 
 Use this command to enable the SSO module and two-factor authentication option in a single step. This command requires a Jetpack site connected to the a8cteam51 account.
 
@@ -1084,6 +1183,15 @@ The domain of the Jetpack connected site.
 #### `--contractor|-c`
 
 Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
 
 * Accept value: no
 * Is value required: no
@@ -1160,7 +1268,7 @@ Enable/disable Jetpack modules for a site.
 
 ### Usage
 
-* `jetpack-module [-c|--contractor] [--] <site-domain> <module> <setting>`
+* `jetpack-module [-c|--contractor] [--dev] [--] <site-domain> <module> <setting>`
 
 Use this command to enable/disable Jetpack modules. This command requires a Jetpack site connected to the a8cteam51 account.
 
@@ -1195,6 +1303,15 @@ enable/disable
 #### `--contractor|-c`
 
 Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
 
 * Accept value: no
 * Is value required: no
@@ -1271,7 +1388,7 @@ Shows status of Jetpack modules on a specified site.
 
 ### Usage
 
-* `jetpack-module-list [-c|--contractor] [--] <site-domain>`
+* `jetpack-module-list [-c|--contractor] [--dev] [--] <site-domain>`
 
 Use this command to show a list of Jetpack modules on a site, and their status. This command requires a Jetpack site connected to the a8cteam51 account.
 
@@ -1290,6 +1407,15 @@ The domain of the Jetpack connected site.
 #### `--contractor|-c`
 
 Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
 
 * Accept value: no
 * Is value required: no
@@ -1366,7 +1492,7 @@ Searches Team 51 sites for a specified Jetpack module based on its status.
 
 ### Usage
 
-* `jetpack-sites-with [-c|--contractor] [--] <module-slug> [<module-status>]`
+* `jetpack-sites-with [-c|--contractor] [--dev] [--] <module-slug> [<module-status>]`
 
 Use this command to find and show a list of sites where a particular Jetpack module is on or off. This command requires a Jetpack site connected to the a8cteam51 account. Usage Example: team51 jetpack-sites-with adwords on
 
@@ -1393,6 +1519,15 @@ The status of the Jetpack module to search for.
 #### `--contractor|-c`
 
 Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
 
 * Accept value: no
 * Is value required: no
@@ -1469,7 +1604,7 @@ List commands
 
 ### Usage
 
-* `list [--raw] [--format FORMAT] [-c|--contractor] [--] [<namespace>]`
+* `list [--raw] [--format FORMAT] [-c|--contractor] [--dev] [--] [<namespace>]`
 
 The list command lists all commands:
 
@@ -1520,19 +1655,19 @@ The output format (txt, xml, json, or md)
 `php-errors`
 ------------
 
-Pulls the 3 most recent fatal errors from the site's PHP error log.
+Pulls the 3 most recent distinct fatal errors from the site's PHP error log.
 
 ### Usage
 
-* `php-errors [--raw] [--table] [--limit LIMIT] [-c|--contractor] [--] <site-domain>`
+* `php-errors [--format FORMAT] [--limit LIMIT] [--lines LINES] [-c|--contractor] [--dev] [--] <site>`
 
-Ex: team51 php-errors asia.si.edu --raw
+Ex: team51 php-errors asia.si.edu --format raw --limit 10
 
 ### Arguments
 
-#### `site-domain`
+#### `site`
 
-Site domain/URL (e.g. asia.si.edu).
+ID or URL of the site to retrieve the error log from.
 
 * Is required: yes
 * Is array: no
@@ -1540,36 +1675,45 @@ Site domain/URL (e.g. asia.si.edu).
 
 ### Options
 
-#### `--raw`
+#### `--format`
 
-You can get an unprocessed dump to stdout of the entire php-errors log by passing --raw.
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--table`
-
-Print the results in a table by using --table.
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--limit`
-
-You can choose the number of distinct PHP fatals to display with (ex: --limit=10). Default is 3.
+The alternative format to output the logs in. Accepts either "table" or "raw".
 
 * Accept value: yes
 * Is value required: yes
 * Is multiple: no
 * Default: `NULL`
 
+#### `--limit`
+
+The number of distinct PHP fatal errors to return. Default is 3.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Default: `3`
+
+#### `--lines`
+
+The number of PHP error lines to retrieve. Default is 100k.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Default: `100000`
+
 #### `--contractor|-c`
 
 Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
 
 * Accept value: no
 * Is value required: no
@@ -1646,7 +1790,7 @@ Shows list of plugins on a specified site.
 
 ### Usage
 
-* `plugin-list [-c|--contractor] [--] <site-domain>`
+* `plugin-list [-c|--contractor] [--dev] [--] <site-domain>`
 
 Use this command to show a list of installed plugins on a site. This command requires a Jetpack site connected to the a8cteam51 account.
 
@@ -1665,6 +1809,137 @@ The domain of the Jetpack connected site.
 #### `--contractor|-c`
 
 Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display this help message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--ansi`
+
+Force ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-ansi`
+
+Disable ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+`plugin-search`
+---------------
+
+Search all Team 51 sites for a specific plugin.
+
+### Usage
+
+* `plugin-search [--partial [PARTIAL]] [-c|--contractor] [--dev] [--] <plugin-slug>`
+
+This command will output a list of sites where a particular plugin is installed. A Jetpack site connected to the a8cteam51 account.
+The search can be made for an exact match plugin slug, or
+a general text search. Letter case is ignored in both search types.
+Example usage:
+plugin-search woocommerce
+plugin-search woo --partial='true'
+
+
+### Arguments
+
+#### `plugin-slug`
+
+The slug of the plugin to search for. This is an exact match against the plugin installation folder name,
+the main plugin file name without the .php extension, and the Text Domain.
+
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--partial`
+
+Optional.
+Use for general text/partial match search. Using this option will also search the plugin Name field.
+
+* Accept value: yes
+* Is value required: no
+* Is multiple: no
+* Default: `NULL`
+
+#### `--contractor|-c`
+
+Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
 
 * Accept value: no
 * Is value required: no
@@ -1741,7 +2016,7 @@ Calls the Pressable API directly
 
 ### Usage
 
-* `pressable-call-api [--query QUERY] [--method [METHOD]] [--data [DATA]] [--format [FORMAT]] [-c|--contractor]`
+* `pressable-call-api [--query QUERY] [--method [METHOD]] [--data [DATA]] [--format [FORMAT]] [-c|--contractor] [--dev]`
 
 Refer to the API docs for more details: https://my.pressable.com/documentation/api/v1
 
@@ -1792,103 +2067,9 @@ Use the contractor config file.
 * Is multiple: no
 * Default: `false`
 
-#### `--help|-h`
+#### `--dev`
 
-Display this help message
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--quiet|-q`
-
-Do not output any message
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--verbose|-v|-vv|-vvv`
-
-Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--version|-V`
-
-Display this application version
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--ansi`
-
-Force ANSI output
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--no-ansi`
-
-Disable ANSI output
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--no-interaction|-n`
-
-Do not ask any interactive question
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-`pressable-generate-token`
---------------------------
-
-Generates a Pressable token based on Client ID and Client Secret, to be used on config.json
-
-### Usage
-
-* `pressable-generate-token [--client_id CLIENT_ID] [--client_secret CLIENT_SECRET] [-c|--contractor]`
-
-Requires --client_id and --client_secret. This command allows you to generate a Pressable OAuth token for a given API Application Client ID and Client Secret. This allows outside collaborators to have access to Pressable functionality using Team51 CLI.
-
-### Options
-
-#### `--client_id`
-
-The Client ID.
-
-* Accept value: yes
-* Is value required: yes
-* Is multiple: no
-* Default: `NULL`
-
-#### `--client_secret`
-
-The Client Secret.
-
-* Accept value: yes
-* Is value required: yes
-* Is multiple: no
-* Default: `NULL`
-
-#### `--contractor|-c`
-
-Use the contractor config file.
+Run the CLI tool in developer mode.
 
 * Accept value: no
 * Is value required: no
@@ -1965,7 +2146,7 @@ Grants user access to a Pressable site
 
 ### Usage
 
-* `pressable-grant-access [--email EMAIL] [--site [SITE]] [--search [SEARCH]] [-c|--contractor]`
+* `pressable-grant-access [--email EMAIL] [--site [SITE]] [--search [SEARCH]] [-c|--contractor] [--dev]`
 
 Requires --email and --site. Grants access to a Pressable site, using site ID or site domain.
 
@@ -2007,104 +2188,9 @@ Use the contractor config file.
 * Is multiple: no
 * Default: `false`
 
-#### `--help|-h`
+#### `--dev`
 
-Display this help message
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--quiet|-q`
-
-Do not output any message
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--verbose|-v|-vv|-vvv`
-
-Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--version|-V`
-
-Display this application version
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--ansi`
-
-Force ANSI output
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--no-ansi`
-
-Disable ANSI output
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--no-interaction|-n`
-
-Do not ask any interactive question
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-`pressable-sftp-user`
----------------------
-
-Retrieves SFTP Username for a Pressable site.
-
-### Usage
-
-* `pressable-sftp-user [--email [EMAIL]] [-c|--contractor] [--] <site-id>`
-
-In the future, this command will also be able to connect you directly via SSH or SFTP.
-
-### Arguments
-
-#### `site-id`
-
-Site ID to check.
-
-* Is required: yes
-* Is array: no
-* Default: `NULL`
-
-### Options
-
-#### `--email`
-
-The email address to check. Defaults to site owner (usually concierge@wordpress.com
-
-* Accept value: yes
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--contractor|-c`
-
-Use the contractor config file.
+Run the CLI tool in developer mode.
 
 * Accept value: no
 * Is value required: no
@@ -2181,7 +2267,7 @@ Removes a Pressable collaborator and WordPress user based on email.
 
 ### Usage
 
-* `remove-user [--email EMAIL] [--list] [-c|--contractor]`
+* `remove-user [--email EMAIL] [--list] [-c|--contractor] [--dev]`
 
 This command allows you to bulk-delete from all sites a Pressable collaborator and WordPress user via CLI.
 
@@ -2208,6 +2294,15 @@ List the sites where this email is found.
 #### `--contractor|-c`
 
 Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
 
 * Accept value: no
 * Is value required: no
@@ -2284,7 +2379,7 @@ Shows list of public facing sites managed by Team 51.
 
 ### Usage
 
-* `site-list [--exclude [EXCLUDE]] [-c|--contractor] [--] [<export>]`
+* `site-list [--audit [AUDIT]] [--exclude [EXCLUDE]] [-c|--contractor] [--dev] [--] [<export>]`
 
 Use this command to show a list of sites and summary counts managed by Team 51.
 
@@ -2305,6 +2400,24 @@ site-list json-export
 
 ### Options
 
+#### `--audit`
+
+Optional.
+Produces a full list of sites, with reasons why they were or were not filtered.
+Currently works with the csv-export and --exclude options.
+Audit values include 'full', for including all sites, 'no-staging' to exclude staging sites, as well as
+a general column/text based exclusive filter, eg. 'is_private' will include only private sites.
+Example usage:
+site-list --audit='full'
+site-list --audit='no-staging' csv-export
+site-list --audit='is_private' csv-export --exclude='is_multisite'
+
+
+* Accept value: yes
+* Is value required: no
+* Is multiple: no
+* Default: `NULL`
+
 #### `--exclude`
 
 Optional.
@@ -2322,6 +2435,15 @@ site-list json-export --exclude='site id,host'
 #### `--contractor|-c`
 
 Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
 
 * Accept value: no
 * Is value required: no
@@ -2398,7 +2520,7 @@ Generates a Digest Post of what upcoming Triage issues we have.
 
 ### Usage
 
-* `triage [-c|--contractor]`
+* `triage [-c|--contractor] [--dev]`
 
 Scans the triage column to find due dates in the near future.
 
@@ -2407,6 +2529,15 @@ Scans the triage column to find due dates in the near future.
 #### `--contractor|-c`
 
 Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
 
 * Accept value: no
 * Is value required: no
@@ -2483,7 +2614,7 @@ Updates GitHub repository secret on github.com in the organization specified wit
 
 ### Usage
 
-* `update-repository-secret [--repo-slug REPO-SLUG] [--secret-name SECRET-NAME] [-c|--contractor]`
+* `update-repository-secret [--repo-slug REPO-SLUG] [--secret-name SECRET-NAME] [-c|--contractor] [--dev]`
 
 This command allows you to update Github repository secret or create one if it is missing.
 
@@ -2510,6 +2641,875 @@ Secret name in all caps (e.g. GH_BOT_TOKEN)?
 #### `--contractor|-c`
 
 Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display this help message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--ansi`
+
+Force ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-ansi`
+
+Disable ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+`pressable:add-site-domain`
+---------------------------
+
+Adds a given domain to a given Pressable site and optionally sets it as primary.
+
+### Usage
+
+* `pressable:add-site-domain [--primary] [-c|--contractor] [--dev] [--] <site> <domain>`
+
+This command allows you to add a new domain to a Pressable site. If the given domain is to also be set as primary, then any 1Password entries using the old URL will be updated as well.
+
+### Arguments
+
+#### `site`
+
+ID or URL of the site to add the domain to.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+#### `domain`
+
+The domain to add to the site.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--primary`
+
+Set the given domain as the primary one.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--contractor|-c`
+
+Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display this help message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--ansi`
+
+Force ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-ansi`
+
+Disable ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+`pressable:generate-oauth-token`
+--------------------------------
+
+Generates a Pressable OAuth refresh token for a given API application.
+
+### Usage
+
+* `pressable:generate-oauth-token [--client-id CLIENT-ID] [--client-secret CLIENT-SECRET] [-c|--contractor] [--dev]`
+
+This command requires a Pressable API application client ID and client secret, which it uses to generate a refresh token that outside collaborators can use to gain access to the Pressable API via this CLI tool.
+
+### Options
+
+#### `--client-id`
+
+The Pressable API application client ID.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Default: `NULL`
+
+#### `--client-secret`
+
+The Pressable API application client secret.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Default: `NULL`
+
+#### `--contractor|-c`
+
+Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display this help message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--ansi`
+
+Force ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-ansi`
+
+Disable ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+`pressable:open-site-shell`
+---------------------------
+
+Opens an interactive SSH or SFTP shell to a given Pressable site.
+
+### Usage
+
+* `pressable:open-site-shell [-u|--user USER] [--shell-type SHELL-TYPE] [-c|--contractor] [--dev] [--] <site>`
+
+This command accepts a Pressable site as an input, then searches for the concierge user to generate the host argument. Lastly, it calls the system SSH/SFTP applications which will authenticate automatically via AutoProxxy.
+
+### Arguments
+
+#### `site`
+
+ID or URL of the site to connect to.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--user|-u`
+
+Email of the user to connect as. Defaults to your Team51 1Password email.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Default: `NULL`
+
+#### `--shell-type`
+
+The type of shell to open. Accepts either "ssh" or "sftp". Default "ssh".
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Default: `'ssh'`
+
+#### `--contractor|-c`
+
+Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display this help message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--ansi`
+
+Force ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-ansi`
+
+Disable ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+`pressable:rotate-site-passwords`
+---------------------------------
+
+Rotates the SFTP user and WordPress user passwords of a given user on Pressable sites.
+
+### Usage
+
+* `pressable:rotate-site-passwords [-u|--user USER] [--multiple MULTIPLE] [--dry-run] [-c|--contractor] [--dev] [--] [<site>]`
+
+This command calls the commands "pressable:rotate-site-sftp-user-password" and "pressable:rotate-site-wp-user-password", in this order, with the same arguments and options as provided to this command.
+
+### Arguments
+
+#### `site`
+
+ID or URL of the site for which to rotate the passwords.
+
+* Is required: no
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--user|-u`
+
+Email of the user for which to rotate the passwords. Default is concierge@wordpress.com.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Default: `NULL`
+
+#### `--multiple`
+
+Determines whether the 'site' argument is optional or not. Accepts only 'related' currently.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Default: `NULL`
+
+#### `--dry-run`
+
+Execute a dry run. It will output all the steps, but will keep the current passwords. Useful for checking whether a given input is valid.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--contractor|-c`
+
+Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display this help message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--ansi`
+
+Force ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-ansi`
+
+Disable ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+`pressable:rotate-site-sftp-user-password`
+------------------------------------------
+
+Rotates the SFTP user password of a given user on Pressable sites.
+
+### Usage
+
+* `pressable:rotate-site-sftp-user-password [-u|--user USER] [--multiple MULTIPLE] [--dry-run] [-c|--contractor] [--dev] [--] [<site>]`
+
+This command allows you to rotate the SFTP password of users on Pressable sites. If the given user is also the website owner (default concierge@wordpress.com), then the DeployHQ configuration is also updated.
+
+### Arguments
+
+#### `site`
+
+ID or URL of the site for which to rotate the SFTP user password.
+
+* Is required: no
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--user|-u`
+
+ID, email, or username of the site SFTP user for which to rotate the password. Default is concierge@wordpress.com.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Default: `NULL`
+
+#### `--multiple`
+
+Determines whether the 'site' argument is optional or not. Accepts only 'related' currently.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Default: `NULL`
+
+#### `--dry-run`
+
+Execute a dry run. It will output all the steps, but will keep the current SFTP password. Useful for checking whether a given input is valid.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--contractor|-c`
+
+Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display this help message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--ansi`
+
+Force ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-ansi`
+
+Disable ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+`pressable:rotate-site-wp-user-password`
+----------------------------------------
+
+Rotates the WordPress user password of a given user on Pressable sites.
+
+### Usage
+
+* `pressable:rotate-site-wp-user-password [-u|--user USER] [--multiple MULTIPLE] [--dry-run] [-c|--contractor] [--dev] [--] [<site>]`
+
+This command allows you to rotate the WP password of users on Pressable sites. Finally, it attempts to update the 1Password values of rotated passwords as well.
+
+### Arguments
+
+#### `site`
+
+ID or URL of the site for which to rotate the WP user password.
+
+* Is required: no
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--user|-u`
+
+Email of the site WP user for which to rotate the password. Default is concierge@wordpress.com.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Default: `NULL`
+
+#### `--multiple`
+
+Determines whether the 'site' argument is optional or not. Accepts only 'related' currently.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Default: `NULL`
+
+#### `--dry-run`
+
+Execute a dry run. It will output all the steps, but will keep the current WP user password. Useful for checking whether a given input is valid.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--contractor|-c`
+
+Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display this help message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--ansi`
+
+Force ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-ansi`
+
+Disable ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+`pressable:run-site-wp-cli-command`
+-----------------------------------
+
+Runs a given WP-CLI command on a given Pressable site.
+
+### Usage
+
+* `pressable:run-site-wp-cli-command [-c|--contractor] [--dev] [--] <site> <wp-cli-command>`
+
+This command allows you to run an arbitrary WP-CLI command on a Pressable site.
+
+### Arguments
+
+#### `site`
+
+ID or URL of the site to run the command on.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+#### `wp-cli-command`
+
+The WP-CLI command to run.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--contractor|-c`
+
+Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
 
 * Accept value: no
 * Is value required: no
