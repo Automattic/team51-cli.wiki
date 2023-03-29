@@ -729,7 +729,7 @@ If an extension isn't specified, it will be added automatically based on the for
 * Accept value: yes
 * Is value required: yes
 * Is multiple: no
-* Default: `'/Users/nickp/Downloads/cli-commands/team51-cli.wiki/team51-commands'`
+* Default: `'/Users/taco/code/team51-cli.wiki/team51-commands'`
 
 #### `--contractor|-c`
 
@@ -1890,18 +1890,18 @@ Do not ask any interactive question
 `plugin-search`
 ---------------
 
-Search all Team 51 sites for a specific plugin.
+Search all Team51 WPCOM Jetpack sites for a specific plugin.
 
 ### Usage
 
-* `plugin-search [--partial [PARTIAL]] [-c|--contractor] [--dev] [--] <plugin-slug>`
+* `plugin-search [--partial] [-c|--contractor] [--dev] [--] <plugin-slug>`
 
-This command will output a list of sites where a particular plugin is installed. A Jetpack site connected to the a8cteam51 account.
+This command will output a list of Jetpack sites connected to the a8cteam51 account where a particular plugin is installed.
 The search can be made for an exact match plugin slug, or
 a general text search. Letter case is ignored in both search types.
 Example usage:
 plugin-search woocommerce
-plugin-search woo --partial='true'
+plugin-search woo --partial
 
 
 ### Arguments
@@ -1923,10 +1923,10 @@ the main plugin file name without the .php extension, and the Text Domain.
 Optional.
 Use for general text/partial match search. Using this option will also search the plugin Name field.
 
-* Accept value: yes
+* Accept value: no
 * Is value required: no
 * Is multiple: no
-* Default: `NULL`
+* Default: `false`
 
 #### `--contractor|-c`
 
