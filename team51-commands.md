@@ -34,6 +34,7 @@ Console Tool
 * [`pressable:rotate-site-sftp-user-password`](#pressablerotate-site-sftp-user-password)
 * [`pressable:rotate-site-wp-user-password`](#pressablerotate-site-wp-user-password)
 * [`pressable:run-site-wp-cli-command`](#pressablerun-site-wp-cli-command)
+* [`pressable:upload-site-icon`](#pressableupload-site-icon)
 
 `add-branch-protection-rules`
 -----------------------------
@@ -412,15 +413,106 @@ Do not ask any interactive question
 `create-repository`
 -------------------
 
-Creates a new GitHub repository on github.com in the organization specified with GITHUB_API_OWNER.
+Creates a new GitHub repository on github.com in the organization specified by the GITHUB_API_OWNER constant.
 
 ### Usage
 
-* `create-repository [--issue-repo-only] [--repo-slug REPO-SLUG] [--production-url PRODUCTION-URL] [--development-url DEVELOPMENT-URL] [--repo-description REPO-DESCRIPTION] [--custom-theme-slug CUSTOM-THEME-SLUG] [--custom-plugin-slug CUSTOM-PLUGIN-SLUG] [--create-production-site] [-c|--contractor] [--dev]`
+* `create-repository [--repo-description REPO-DESCRIPTION] [--repo-type REPO-TYPE] [--site-production-url SITE-PRODUCTION-URL] [--site-development-url SITE-DEVELOPMENT-URL] [--site-php-long-prefix SITE-PHP-LONG-PREFIX] [--site-php-short-prefix SITE-PHP-SHORT-PREFIX] [--create-production-site] [--plugin-name] [--plugin-php-short-prefix PLUGIN-PHP-SHORT-PREFIX] [--issue-repo-only] [--production-url PRODUCTION-URL] [--development-url DEVELOPMENT-URL] [--custom-theme-slug CUSTOM-THEME-SLUG] [--custom-plugin-slug CUSTOM-PLUGIN-SLUG] [-c|--contractor] [--dev] [--] <repo-slug>`
 
 This command allows you to create a new Github repository.
 
+### Arguments
+
+#### `repo-slug`
+
+Repository name in slug form (e.g. client-name).
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
 ### Options
+
+#### `--repo-description`
+
+A short, human-friendly description for this project.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Default: `NULL`
+
+#### `--repo-type`
+
+The type of repository to create. One of either `project`, `plugin`, or `issues`.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Default: `'project'`
+
+#### `--site-production-url`
+
+The hostname of the intended production site (do not include http/https, e.g. example.com).
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Default: `NULL`
+
+#### `--site-development-url`
+
+The hostname of the intended development site (do not include http/https, e.g. development-example.com).
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Default: `NULL`
+
+#### `--site-php-long-prefix`
+
+The long prefix for global PHP variables inside the project.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Default: `NULL`
+
+#### `--site-php-short-prefix`
+
+The short prefix for global PHP variables inside the project.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Default: `NULL`
+
+#### `--create-production-site`
+
+This script can optionally create a new Pressable production site and configure it in DeployHQ by passing --create-production-site.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--plugin-name`
+
+The name of the plugin.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--plugin-php-short-prefix`
+
+The short prefix for global PHP variables inside the plugin.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Default: `NULL`
 
 #### `--issue-repo-only`
 
@@ -430,15 +522,6 @@ Is this a repository to track project issues only with no associated code?
 * Is value required: no
 * Is multiple: no
 * Default: `false`
-
-#### `--repo-slug`
-
-Repository name in slug form (e.g. client-name)?
-
-* Accept value: yes
-* Is value required: yes
-* Is multiple: no
-* Default: `NULL`
 
 #### `--production-url`
 
@@ -452,15 +535,6 @@ The hostname of the intended production site (do not include http/https, e.g. ex
 #### `--development-url`
 
 The hostname of the intended development site (do not include http/https, e.g. development-example.com).
-
-* Accept value: yes
-* Is value required: yes
-* Is multiple: no
-* Default: `NULL`
-
-#### `--repo-description`
-
-A short, human-friendly description for this project.
 
 * Accept value: yes
 * Is value required: yes
@@ -484,15 +558,6 @@ If this project involves us building a custom WordPress plugin, pass the plugin-
 * Is value required: yes
 * Is multiple: no
 * Default: `NULL`
-
-#### `--create-production-site`
-
-This script can optionally create a new Pressable production site and configure it in DeployHQ by passing --create-production-site.
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
 
 #### `--contractor|-c`
 
@@ -729,7 +794,7 @@ If an extension isn't specified, it will be added automatically based on the for
 * Accept value: yes
 * Is value required: yes
 * Is multiple: no
-* Default: `'/Users/taco/code/team51-cli.wiki/team51-commands'`
+* Default: `'/Users/ahegyes/Source/Tools/team51-cli.wiki/team51-commands'`
 
 #### `--contractor|-c`
 
@@ -3497,6 +3562,119 @@ The WP-CLI command to run.
 * Default: `NULL`
 
 ### Options
+
+#### `--contractor|-c`
+
+Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display this help message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--ansi`
+
+Force ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-ansi`
+
+Disable ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+`pressable:upload-site-icon`
+----------------------------
+
+Uploads the site icon as apple-touch-icon.png on a Pressable site.
+
+### Usage
+
+* `pressable:upload-site-icon [--dry-run] [-c|--contractor] [--dev] [--] <site>`
+
+If a site is displaying a white square icon when bookmarking it in iOS, this command may help fix it.
+
+### Arguments
+
+#### `site`
+
+ID or URL of the site to upload the icon to.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--dry-run`
+
+Execute a dry run. It will output all the steps, but will not upload the icon.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
 
 #### `--contractor|-c`
 
