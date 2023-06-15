@@ -7,8 +7,6 @@ Console Tool
 * [`create-repository`](#create-repository)
 * [`delete-branch-protection-rules`](#delete-branch-protection-rules)
 * [`dump-commands`](#dump-commands)
-* [`front-create-export`](#front-create-export)
-* [`front-get-export`](#front-get-export)
 * [`help`](#help)
 * [`jetpack-enable-sso`](#jetpack-enable-sso)
 * [`jetpack-module`](#jetpack-module)
@@ -17,6 +15,7 @@ Console Tool
 * [`list`](#list)
 * [`php-errors`](#php-errors)
 * [`plugin-list`](#plugin-list)
+* [`plugin-list-full-dump`](#plugin-list-full-dump)
 * [`plugin-search`](#plugin-search)
 * [`pressable-call-api`](#pressable-call-api)
 * [`pressable-grant-access`](#pressable-grant-access)
@@ -24,6 +23,10 @@ Console Tool
 * [`site-list`](#site-list)
 * [`triage`](#triage)
 * [`update-repository-secret`](#update-repository-secret)
+
+**deployhq:**
+
+* [`deployhq:rotate-private-key`](#deployhqrotate-private-key)
 
 **pressable:**
 
@@ -35,6 +38,11 @@ Console Tool
 * [`pressable:rotate-site-wp-user-password`](#pressablerotate-site-wp-user-password)
 * [`pressable:run-site-wp-cli-command`](#pressablerun-site-wp-cli-command)
 * [`pressable:upload-site-icon`](#pressableupload-site-icon)
+
+**stats:**
+
+* [`stats:woocommerce-orders`](#statswoocommerce-orders)
+* [`stats:wpcom-traffic`](#statswpcom-traffic)
 
 `add-branch-protection-rules`
 -----------------------------
@@ -794,222 +802,7 @@ If an extension isn't specified, it will be added automatically based on the for
 * Accept value: yes
 * Is value required: yes
 * Is multiple: no
-* Default: `'/Users/ahegyes/Source/Tools/team51-cli.wiki/team51-commands'`
-
-#### `--contractor|-c`
-
-Use the contractor config file.
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--dev`
-
-Run the CLI tool in developer mode.
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--help|-h`
-
-Display this help message
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--quiet|-q`
-
-Do not output any message
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--verbose|-v|-vv|-vvv`
-
-Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--version|-V`
-
-Display this application version
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--ansi`
-
-Force ANSI output
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--no-ansi`
-
-Disable ANSI output
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--no-interaction|-n`
-
-Do not ask any interactive question
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-`front-create-export`
----------------------
-
-Creates an export request in Front for all messages or messages within a specific timeframe.
-
-### Usage
-
-* `front-create-export [--start-date [START-DATE]] [--end-date [END-DATE]] [-c|--contractor] [--dev]`
-
-This command creates an export request in Front. Exports take some time to process, use the `team51 front-list-exports` command to see all available exports and their statuses.
-
-### Options
-
-#### `--start-date`
-
-The Start Date in YYYY-MM-DD format
-
-* Accept value: yes
-* Is value required: no
-* Is multiple: no
-* Default: `NULL`
-
-#### `--end-date`
-
-The End Date in YYYY-MM-DD format
-
-* Accept value: yes
-* Is value required: no
-* Is multiple: no
-* Default: `NULL`
-
-#### `--contractor|-c`
-
-Use the contractor config file.
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--dev`
-
-Run the CLI tool in developer mode.
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--help|-h`
-
-Display this help message
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--quiet|-q`
-
-Do not output any message
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--verbose|-v|-vv|-vvv`
-
-Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--version|-V`
-
-Display this application version
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--ansi`
-
-Force ANSI output
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--no-ansi`
-
-Disable ANSI output
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-#### `--no-interaction|-n`
-
-Do not ask any interactive question
-
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Default: `false`
-
-`front-get-export`
-------------------
-
-Get the status and download link of a Front export.
-
-### Usage
-
-* `front-get-export [--export-id EXPORT-ID] [-c|--contractor] [--dev]`
-
-Use this command to get an export from Front. Use Command + Click on the filename to download the export.
-
-### Options
-
-#### `--export-id`
-
-The export id.
-
-* Accept value: yes
-* Is value required: yes
-* Is multiple: no
-* Default: `NULL`
+* Default: `'/Users/taco/code/team51-cli.wiki/team51-commands'`
 
 #### `--contractor|-c`
 
@@ -1952,6 +1745,100 @@ Do not ask any interactive question
 * Is multiple: no
 * Default: `false`
 
+`plugin-list-full-dump`
+-----------------------
+
+Dumps a CSV of all plugins on on all t51 sites, including activation status
+
+### Usage
+
+* `plugin-list-full-dump [-c|--contractor] [--dev]`
+
+Dumps a CSV of all plugins on on all t51 sites, including activation status
+
+### Options
+
+#### `--contractor|-c`
+
+Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display this help message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--ansi`
+
+Force ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-ansi`
+
+Disable ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
 `plugin-search`
 ---------------
 
@@ -2679,29 +2566,133 @@ Updates GitHub repository secret on github.com in the organization specified wit
 
 ### Usage
 
-* `update-repository-secret [--repo-slug REPO-SLUG] [--secret-name SECRET-NAME] [-c|--contractor] [--dev]`
+* `update-repository-secret [--secret-name SECRET-NAME] [--multiple MULTIPLE] [-c|--contractor] [--dev] [--] [<repo-slug>]`
 
 This command allows you to update Github repository secret or create one if it is missing.
 
-### Options
+### Arguments
 
-#### `--repo-slug`
+#### `repo-slug`
 
-Repository name in slug form (e.g. client-name)?
+The slug of the GitHub repository
 
-* Accept value: yes
-* Is value required: yes
-* Is multiple: no
+* Is required: no
+* Is array: no
 * Default: `NULL`
+
+### Options
 
 #### `--secret-name`
 
-Secret name in all caps (e.g. GH_BOT_TOKEN)?
+Secret name in all caps (e.g., GH_BOT_TOKEN)
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Default: `'GH_BOT_TOKEN'`
+
+#### `--multiple`
+
+Determines whether the 'repo-slug' argument is optional or not. Accepts only 'all' currently.
 
 * Accept value: yes
 * Is value required: yes
 * Is multiple: no
 * Default: `NULL`
+
+#### `--contractor|-c`
+
+Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display this help message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--ansi`
+
+Force ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-ansi`
+
+Disable ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+`deployhq:rotate-private-key`
+-----------------------------
+
+Rotates private key in DeployHQ projects.
+
+### Usage
+
+* `deployhq:rotate-private-key [-c|--contractor] [--dev]`
+
+This command allows you to rotate the private key in DeployHQ projects.
+
+### Options
 
 #### `--contractor|-c`
 
@@ -3026,7 +3017,7 @@ Opens an interactive SSH or SFTP shell to a given Pressable site.
 
 * `pressable:open-site-shell [-u|--user USER] [--shell-type SHELL-TYPE] [-c|--contractor] [--dev] [--] <site>`
 
-This command accepts a Pressable site as an input, then searches for the concierge user to generate the host argument. Lastly, it calls the system SSH/SFTP applications which will authenticate automatically via AutoProxxy.
+This command accepts a Pressable site as an input, then searches for the concierge user to generate the host argument. Lastly, it calls the system SSH/SFTP applications which will authenticate automatically via AutoProxxy. If the command is run in verbose mode, it will display the SSH user ID.
 
 ### Arguments
 
@@ -3670,6 +3661,286 @@ ID or URL of the site to upload the icon to.
 #### `--dry-run`
 
 Execute a dry run. It will output all the steps, but will not upload the icon.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--contractor|-c`
+
+Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display this help message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--ansi`
+
+Force ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-ansi`
+
+Disable ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+`stats:woocommerce-orders`
+--------------------------
+
+Get WooCommerce order stats across all Team51 sites.
+
+### Usage
+
+* `stats:woocommerce-orders [--unit UNIT] [--date DATE] [--check-production-sites] [--csv] [-c|--contractor] [--dev]`
+
+This command will output the top grossing WooCommerce sites we support with dollar amounts and an over amount summed across all of our sites.
+Example usage:
+stats:woocommerce-orders --unit=year --date=2022
+stats:woocommerce-orders --unit=week --date=2022-W12
+stats:woocommerce-orders --unit=month --date=2021-10
+stats:woocommerce-orders --unit=day --date=2022-02-27
+
+### Options
+
+#### `--unit`
+
+Options: day, week, month, year.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Default: `NULL`
+
+#### `--date`
+
+Options:
+For --unit=day: YYYY-MM-DD
+For --unit=week: YYYY-W##
+For --unit=month: YYYY-MM
+For --unit=year: YYYY.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Default: `NULL`
+
+#### `--check-production-sites`
+
+Checks production sites instead of the Jetpack Profile for the sites. Takes much longer to run. You might want to check the production sites if you suspect that the Jetpack cache isn't up to date for your purposes and a newly connected site with lots of sales has WooCommerce installed.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--csv`
+
+Export stats to a CSV file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--contractor|-c`
+
+Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display this help message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--ansi`
+
+Force ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-ansi`
+
+Disable ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+`stats:wpcom-traffic`
+---------------------
+
+Get wpcom traffic across all Team51 sites.
+
+### Usage
+
+* `stats:wpcom-traffic [--num [NUM]] [--period PERIOD] [--date DATE] [--csv] [-c|--contractor] [--dev]`
+
+This command will output a summary of wpcom traffic stats across all of our sites.
+Example usage:
+stats:wpcom-traffic --period=year --date=2022-12-12
+stats:wpcom-traffic --num=3 --period=week --date=2021-10-25
+stats:wpcom-traffic --num=6 --period=month --date=2021-02-28
+stats:wpcom-traffic --period=day --date=2022-02-27
+
+The stats come from: https://developer.wordpress.com/docs/api/1.1/get/sites/%24site/stats/summary/
+
+### Options
+
+#### `--num`
+
+Number of periods to include in the results Default: 1.
+
+* Accept value: yes
+* Is value required: no
+* Is multiple: no
+* Default: `1`
+
+#### `--period`
+
+Options: day, week, month, year.
+day: The output will return results over the past [num] days, the last day being the date specified.
+week: The output will return results over the past [num] weeks, the last week being the week containing the date specified.
+month: The output will return results over the past [num] months, the last month being the month containing the date specified.
+year: The output will return results over the past [num] years, the last year being the year containing the date specified.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Default: `NULL`
+
+#### `--date`
+
+Date format: YYYY-MM-DD.
+
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Default: `NULL`
+
+#### `--csv`
+
+Export stats to a CSV file.
 
 * Accept value: no
 * Is value required: no
