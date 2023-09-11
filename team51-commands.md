@@ -44,6 +44,12 @@ Console Tool
 * [`stats:woocommerce-orders`](#statswoocommerce-orders)
 * [`stats:wpcom-traffic`](#statswpcom-traffic)
 
+**wpcom:**
+
+* [`wpcom:add-sticker`](#wpcomadd-sticker)
+* [`wpcom:get-stickers`](#wpcomget-stickers)
+* [`wpcom:remove-sticker`](#wpcomremove-sticker)
+
 `add-branch-protection-rules`
 -----------------------------
 
@@ -3946,6 +3952,334 @@ Export stats to a CSV file.
 * Is value required: no
 * Is multiple: no
 * Default: `false`
+
+#### `--contractor|-c`
+
+Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display this help message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--ansi`
+
+Force ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-ansi`
+
+Disable ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+`wpcom:add-sticker`
+-------------------
+
+Add the specified sticker to the site.
+
+### Usage
+
+* `wpcom:add-sticker [-c|--contractor] [--dev] [--] <site> <sticker>`
+
+This command allows you add a blog sticker to a site given a site ID or URL.
+
+### Arguments
+
+#### `site`
+
+ID or URL of the site to add a sticker.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+#### `sticker`
+
+Sticker to add to the site.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--contractor|-c`
+
+Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display this help message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--ansi`
+
+Force ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-ansi`
+
+Disable ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+`wpcom:get-stickers`
+--------------------
+
+Get a list of a site's stickers.
+
+### Usage
+
+* `wpcom:get-stickers [-c|--contractor] [--dev] [--] <site>`
+
+This command allows you get a list of stickers associated with a site given a site ID or URL.
+
+### Arguments
+
+#### `site`
+
+ID or URL of the site for which get stickers associated.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+### Options
+
+#### `--contractor|-c`
+
+Use the contractor config file.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--dev`
+
+Run the CLI tool in developer mode.
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--help|-h`
+
+Display this help message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--quiet|-q`
+
+Do not output any message
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--verbose|-v|-vv|-vvv`
+
+Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--version|-V`
+
+Display this application version
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--ansi`
+
+Force ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-ansi`
+
+Disable ANSI output
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+#### `--no-interaction|-n`
+
+Do not ask any interactive question
+
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Default: `false`
+
+`wpcom:remove-sticker`
+----------------------
+
+Remove the specified sticker on the site.
+
+### Usage
+
+* `wpcom:remove-sticker [-c|--contractor] [--dev] [--] <site> <sticker>`
+
+This command allows you remove a sticker to a site given a site ID or URL.
+
+### Arguments
+
+#### `site`
+
+ID or URL of the site to remove a sticker.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+#### `sticker`
+
+Sticker to remove.
+
+* Is required: yes
+* Is array: no
+* Default: `NULL`
+
+### Options
 
 #### `--contractor|-c`
 
